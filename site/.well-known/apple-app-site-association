@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["7ZZK67PB7L.br.com.imaginegroup.imagineup"],
+        "components": [
+          { "/": "/ranking" },
+          { "/": "/ranking/*" },
+          { "/": "/artista/*" },
+          { "/": "/post/*" },
+          { "/": "/agenda" },
+          { "/": "/agenda/*" },
+          { "/": "/fa-clube/*" }
+        ]
+      }
+    ]
+  }
+}

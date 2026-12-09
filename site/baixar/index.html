@@ -70,10 +70,11 @@
       return /^[A-Za-z0-9_]{3,64}$/.test(compacto) ? compacto.toUpperCase() : null;
     }
 
-    // O link do Convidar (/?ref=) e os de post, central, agenda e fã-clube que
-    // o app compartilha caem aqui (site/vercel.json) até o app abrir direto
-    // pelo domínio. Quem ainda não tem o app precisa ver o código para digitar
-    // no cadastro, senão o convite se perde.
+    // O link do Convidar (/?ref=) e os de post, central, agenda, fã-clube e
+    // ranking que o app compartilha caem aqui (site/vercel.json) para quem não
+    // tem o app: com a 0.1.3, quem tem abre os de conteúdo direto nele (os
+    // arquivos de site/.well-known). Quem ainda não tem o app precisa ver o
+    // código para digitar no cadastro, senão o convite se perde.
     function mostrarConvite(codigo) {
       document.getElementById('convite-codigo').textContent = codigo;
       document.getElementById('convite').hidden = false;
@@ -92,12 +93,12 @@
 
     // Quem já tem o app abre o link nele pelo esquema imagineup://, com o
     // código (?ref=), e o app conta a visita para quem convidou (seção 20 da
-    // nota do app). A página do link (post, central, agenda ou fã-clube) chega
+    // nota do app). A página do link (post, central, agenda, fã-clube ou ranking) chega
     // no ?abrir=, pelo site/vercel.json. Sem ela, ou fora do formato, vai o
     // link curto do convite (c/CODIGO), que abre o app no início.
     const APP = { esquema: 'imagineup', pacoteAndroid: 'br.com.imaginegroup.imagineup' };
     const PAGINA_DO_APP =
-      /^(?:post\/[A-Za-z0-9_-]{1,128}|artista\/[a-z0-9_]{3,30}|fa-clube\/[A-Za-z0-9_-]{1,128}|agenda)$/;
+      /^(?:post\/[A-Za-z0-9_-]{1,128}|artista\/[a-z0-9_]{3,30}|fa-clube\/[A-Za-z0-9_-]{1,128}|agenda|ranking)$/;
 
     function paginaDoApp() {
       const bruta = new URLSearchParams(location.search).get('abrir');
