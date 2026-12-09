@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.imaginegroup.imagineup",
+      "sha256_cert_fingerprints": [
+        "53:F6:71:68:F5:02:7C:50:42:34:4A:12:E8:DB:B1:2F:63:69:75:86:12:8E:D9:00:3F:28:B0:AA:BC:DC:C8:5A"
+      ]
+    }
+  }
+]
